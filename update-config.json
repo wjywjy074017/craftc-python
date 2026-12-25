@@ -1,0 +1,13 @@
+{
+  "owner": "wjywjy074017",
+  "repo": "craftc-pro",
+  "productName": "CraftC Pro",
+  "appExeName": "CraftC Pro.exe",
+  "assetNamePattern": "CraftC-Pro-{version}-Setup-x64.exe",
+  "pagesBase": "https://wjywjy074017.github.io/craftc-pro",
+  "mirrorPrefixes": [
+    "https://gh-proxy.org/",
+    "https://ghfile.geekertao.top/",
+    "https://gh-proxy.com/"
+  ]
+}

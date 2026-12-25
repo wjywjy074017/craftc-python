@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="#F6F0E4"/>
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="none" stroke="#E2D5BF" stroke-width="3"/>
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="none" stroke="#C9805A" stroke-width="2" opacity="0.35"/>
+
+  <!-- Python: two interlocking rounded rectangles (chain link) -->
+  <rect x="170" y="160" width="172" height="120" rx="60" fill="none" stroke="#B96A44" stroke-width="22"/>
+  <rect x="170" y="232" width="172" height="120" rx="60" fill="none" stroke="#D9A278" stroke-width="22"/>
+
+  <!-- Eyes -->
+  <circle cx="256" cy="220" r="12" fill="#B96A44"/>
+  <circle cx="256" cy="292" r="12" fill="#D9A278"/>
+
+  <g fill="#C9805A" opacity="0.7">
+    <circle cx="432" cy="96" r="6"/>
+    <circle cx="452" cy="116" r="4"/>
+  </g>
+  <g fill="#C9805A" opacity="0.5">
+    <circle cx="80" cy="424" r="5"/>
+    <circle cx="100" cy="444" r="3.5"/>
+  </g>
+</svg>

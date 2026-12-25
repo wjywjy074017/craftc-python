@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- base tile -->
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="#F6F0E4"/>
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="none" stroke="#E2D5BF" stroke-width="3"/>
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="none" stroke="#C9805A" stroke-width="2" opacity="0.35"/>
+
+  <!-- steam -->
+  <g stroke="#B96A44" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.85">
+    <path d="M 222 128 c -14 18 14 28 0 48"/>
+    <path d="M 286 128 c -14 18 14 28 0 48"/>
+  </g>
+
+  <!-- cup body -->
+  <path d="M 176 220 h 148 v 74 a 74 74 0 0 1 -148 0 z" fill="none" stroke="#B96A44" stroke-width="16" stroke-linejoin="round"/>
+  <!-- handle -->
+  <path d="M 324 240 h 22 a 34 34 0 0 1 0 68 h -24" fill="none" stroke="#B96A44" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- saucer -->
+  <path d="M 168 358 h 164" stroke="#B96A44" stroke-width="16" stroke-linecap="round"/>
+  <!-- bean accent -->
+  <ellipse cx="250" cy="262" rx="16" ry="24" fill="#C9805A" transform="rotate(-24 250 262)" opacity="0.9"/>
+
+  <!-- corner accents -->
+  <g fill="#C9805A" opacity="0.7">
+    <circle cx="432" cy="96" r="6"/>
+    <circle cx="452" cy="116" r="4"/>
+  </g>
+  <g fill="#C9805A" opacity="0.5">
+    <circle cx="80" cy="424" r="5"/>
+    <circle cx="100" cy="444" r="3.5"/>
+  </g>
+</svg>

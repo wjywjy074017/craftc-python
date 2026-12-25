@@ -1,0 +1,126 @@
+{
+  "name": "craftc-pro",
+  "version": "0.5.8",
+  "description": "CraftC Pro - a local-first multi-language desktop IDE",
+  "main": "dist-electron/main.js",
+  "type": "module",
+  "author": "CraftC",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wjywjy074017/craftc-pro.git"
+  },
+  "homepage": "https://github.com/wjywjy074017/craftc-pro#readme",
+  "bugs": {
+    "url": "https://github.com/wjywjy074017/craftc-pro/issues"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "start": "electron .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "install:local": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-upgrade.ps1",
+    "package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1 -Architecture x64",
+    "package:x64": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1 -Architecture x64",
+    "package:arm64": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1 -Architecture arm64",
+    "package:all": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1 -Architecture all",
+    "release:manifest": "node scripts/update-release-manifest.mjs",
+    "package:max": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1 -Architecture x64 -CompressionLevel 9",
+    "package:quick": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1 -Architecture x64 -SkipBuild",
+    "package:store": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1 -Architecture x64 -CompressionLevel 0",
+    "package:c": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1 -Architecture x64 -Product c",
+    "package:cpp": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1 -Architecture x64 -Product cpp",
+    "package:java": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1 -Architecture x64 -Product java",
+    "package:python": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1 -Architecture x64 -Product python"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "diff": "^8.0.2",
+    "monaco-editor": "^0.52.2",
+    "node-pty": "^1.1.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/diff": "^7.0.2",
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.2",
+    "electron": "^37.3.1",
+    "electron-builder": "^26.0.12",
+    "pyright": "1.1.414",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.4",
+    "vite-plugin-electron": "^0.29.0",
+    "vitest": "^3.2.4"
+  },
+  "build": {
+    "appId": "com.craftc.pro",
+    "productName": "CraftC Pro",
+    "npmRebuild": false,
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "!**/*.map",
+      "!node_modules/node-pty/prebuilds/darwin-*/**",
+      "!node_modules/node-pty/third_party/**",
+      "!node_modules/monaco-editor/**",
+      "!node_modules/@monaco-editor/**",
+      "!node_modules/react/**",
+      "!node_modules/react-dom/**",
+      "!node_modules/@xterm/**",
+      "!node_modules/diff/**",
+      "!node_modules/react-markdown/**",
+      "!node_modules/remark-gfm/**"
+    ],
+    "extraResources": [
+      {
+        "from": "runtime",
+        "to": "runtime",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "build/THIRD-PARTY-NOTICES.txt",
+        "to": "THIRD-PARTY-NOTICES.txt"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/node-pty/**"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "${productName}-${version}-Setup-${arch}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "CraftC Pro",
+      "uninstallDisplayName": "CraftC Pro",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

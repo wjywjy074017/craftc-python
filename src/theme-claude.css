@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Claude-inspired low-saturation theme (2026-12-25)
+   暖纸底色、墨色文字、低饱和陶土主色；标题使用衬线字栈。
+   仅覆盖变量与少量装饰，不改动布局与交互。
+   ========================================================================== */
+
+:root {
+  --bg: #1f1e1d;
+  --surface: #262524;
+  --surface-2: #2d2c2a;
+  --surface-3: #34322f;
+  --border: #3d3b37;
+  --border-strong: #4c4943;
+  --muted: #a39e93;
+  --text: #ece9e0;
+  --accent: #c9805a;
+  --accent-strong: #dd9a76;
+  --accent-soft: rgba(201, 128, 90, 0.14);
+  --danger: #e07a66;
+  --warning: #d9a85f;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.5);
+  --ring: 0 0 0 3px rgba(201, 128, 90, 0.2);
+  --claude-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia,
+    "Songti SC", "STSong", "SimSun", serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  color: #29261f;
+  background: #faf9f5;
+  --bg: #faf9f5;
+  --surface: #ffffff;
+  --surface-2: #f4f2ec;
+  --surface-3: #ece9e1;
+  --border: #e4e0d5;
+  --border-strong: #d4cfc2;
+  --muted: #6e6a5e;
+  --text: #29261f;
+  --accent: #b96a44;
+  --accent-strong: #96502f;
+  --accent-soft: rgba(185, 106, 68, 0.12);
+  --danger: #b4432f;
+  --warning: #94652e;
+  --shadow-sm: 0 2px 8px rgba(60, 48, 32, 0.07);
+  --shadow-md: 0 12px 32px rgba(60, 48, 32, 0.1);
+  --shadow-lg: 0 28px 80px rgba(60, 48, 32, 0.16);
+  --ring: 0 0 0 3px rgba(185, 106, 68, 0.16);
+}
+
+/* ---- 语言主题色：低饱和暖橙版本（与四款图标同色系） ---- */
+.language-tone-c {
+  --lang-accent: #b96a44;
+  --lang-soft: rgba(185, 106, 68, 0.16);
+  --ai-accent: #b96a44;
+  --ai-accent-strong: #96502f;
+  --ai-soft: rgba(185, 106, 68, 0.16);
+}
+
+.language-tone-cpp {
+  --lang-accent: #c9805a;
+  --lang-soft: rgba(201, 128, 90, 0.16);
+  --ai-accent: #c9805a;
+  --ai-accent-strong: #a35f3c;
+  --ai-soft: rgba(201, 128, 90, 0.16);
+}
+
+.language-tone-java {
+  --lang-accent: #a8613f;
+  --lang-soft: rgba(168, 97, 63, 0.16);
+  --ai-accent: #a8613f;
+  --ai-accent-strong: #874a2d;
+  --ai-soft: rgba(168, 97, 63, 0.16);
+}
+
+.language-tone-python {
+  --lang-accent: #c58a5f;
+  --lang-soft: rgba(197, 138, 95, 0.16);
+  --ai-accent: #c58a5f;
+  --ai-accent-strong: #9f6a44;
+  --ai-soft: rgba(197, 138, 95, 0.16);
+}
+
+/* ---- 专属版（C / C++ / Java / Python）各自的主色：低饱和暖橙 ---- */
+:root[data-product="c"] {
+  --accent: #c9805a;
+  --accent-strong: #dd9a76;
+  --accent-soft: rgba(201, 128, 90, 0.16);
+}
+
+:root[data-product="c"][data-theme="light"] {
+  --accent: #b96a44;
+  --accent-strong: #96502f;
+  --accent-soft: rgba(185, 106, 68, 0.14);
+}
+
+:root[data-product="cpp"] {
+  --accent: #d9a278;
+  --accent-strong: #e8bb95;
+  --accent-soft: rgba(217, 162, 120, 0.16);
+}
+
+:root[data-product="cpp"][data-theme="light"] {
+  --accent: #c9805a;
+  --accent-strong: #a35f3c;
+  --accent-soft: rgba(201, 128, 90, 0.14);
+}
+
+:root[data-product="java"] {
+  --accent: #c47a52;
+  --accent-strong: #d99a73;
+  --accent-soft: rgba(196, 122, 82, 0.16);
+}
+
+:root[data-product="java"][data-theme="light"] {
+  --accent: #a8613f;
+  --accent-strong: #874a2d;
+  --accent-soft: rgba(168, 97, 63, 0.14);
+}
+
+:root[data-product="python"] {
+  --accent: #d3a17c;
+  --accent-strong: #e3b896;
+  --accent-soft: rgba(211, 161, 124, 0.16);
+}
+
+:root[data-product="python"][data-theme="light"] {
+  --accent: #c58a5f;
+  --accent-strong: #9f6a44;
+  --accent-soft: rgba(197, 138, 95, 0.14);
+}
+
+/* ---- 标题衬线字栈 ---- */
+.brand strong,
+.welcome h1,
+.language-home-header h1,
+.language-workbench-header h1 {
+  font-family: var(--claude-serif);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.brand strong {
+  font-size: 17px;
+}
+
+.brand-mark.is-product {
+  font-size: 12px;
+  letter-spacing: -0.04em;
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+/* ---- 深色基础表面：暖墨色 ---- */
+.topbar {
+  background: rgba(31, 30, 29, 0.94);
+}
+
+:root[data-theme="light"] .topbar {
+  background: rgba(250, 249, 245, 0.94);
+}
+
+/* ---- 明确的低饱和细节覆盖 ---- */
+.language-home-kicker,
+.language-card-label,
+.panel-kicker {
+  color: var(--muted);
+}
+
+.language-choice-card,
+.language-runtime-card,
+.language-action-card,
+.language-files-card {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+:root[data-theme="light"] .language-choice-card,
+:root[data-theme="light"] .language-runtime-card,
+:root[data-theme="light"] .language-action-card,
+:root[data-theme="light"] .language-files-card {
+  box-shadow: 0 10px 26px rgba(60, 48, 32, 0.06);
+}
+
+/* 状态栏与页面底色保持暖纸感 */
+:root[data-theme="light"] body {
+  background: var(--bg);
+}
+
+:root[data-theme="light"] .app-shell {
+  background:
+    radial-gradient(1100px 420px at 12% -20%, rgba(201, 100, 66, 0.08), transparent 60%),
+    radial-gradient(900px 380px at 96% -12%, rgba(125, 151, 171, 0.07), transparent 58%),
+    var(--bg);
+}
+
+.selection,
+::selection {
+  color: #fff8f2;
+  background: rgba(217, 119, 87, 0.3);
+}
+
+:root[data-theme="light"] ::selection {
+  color: #3a2417;
+  background: rgba(201, 100, 66, 0.22);
+}

@@ -1,0 +1,66 @@
+CraftC Pro 0.3.9 — 第三方组件声明 (THIRD-PARTY NOTICES)
+================================================================
+
+本安装包内含下列第三方组件。各组件的著作权归其各自作者所有，
+CraftC Pro 仅按下列许可证随附分发。
+
+源代码获取：本节列出的上游地址即对应版本的官方发布位置。
+若某个 GPL/LGPL 组件需要书面要约，可通过 CraftC 支持渠道索取对应源码。
+
+----------------------------------------------------------------
+1. Electron / Chromium / Node.js
+   版本:      Electron 37.x
+   许可证:    MIT（Electron/Node.js）；Chromium 各组件见随附的
+              LICENSES.chromium.html
+   随附文件:  LICENSE.electron.txt、LICENSES.chromium.html
+   上游:      https://github.com/electron/electron
+
+2. w64devkit（MinGW-w64 交叉工具链：GCC 16.2.0、binutils、GDB、
+   GNU Make、CMake、busybox 风格工具集）
+   版本:      2.11.0
+   许可证:    GCC / binutils / GDB / Make 为 GPLv3（含 GCC 运行时例外）；
+              MinGW-w64 运行时为 ZPL / 公有领域组合；CMake 为
+              Apache-2.0；各子项目另见包内 COPYING* 文件
+   随附文件:  resources\runtime\mingw64\w64devkit\COPYING.MinGW-w64-runtime.txt
+   上游:      https://github.com/skeeto/w64devkit/releases/tag/v2.11.0
+
+3. Eclipse Temurin OpenJDK
+   版本:      JDK 17.0.20.1+1（jlink 精简）；JRE 25.0.5+8（仅运行 JDT LS）
+   许可证:    GPLv2 with Classpath Exception
+   随附文件:  resources\runtime\jdk\legal\、resources\runtime\lsp\jre25\legal\
+   上游:      https://adoptium.net/
+
+4. CPython
+   版本:      3.12.10（Windows embeddable）
+   许可证:    PSF License Agreement
+   随附文件:  resources\runtime\python\LICENSE.txt
+   上游:      https://www.python.org/
+
+5. clangd
+   版本:      23.1.0
+   许可证:    Apache-2.0 with LLVM Exceptions
+   上游:      https://github.com/clangd/clangd/releases/tag/23.1.0
+
+6. Pyright
+   版本:      1.1.414
+   许可证:    MIT
+   上游:      https://github.com/microsoft/pyright
+
+7. Eclipse JDT Language Server
+   版本:      1.64.0.202610300808（基于 Open VSX redhat.java 1.59.2026103008）
+   许可证:    EPL-2.0
+   上游:      https://github.com/eclipse-jdtls/eclipse.jdt.ls
+
+8. node-pty
+   版本:      1.1.0
+   许可证:    MIT
+   随附文件:  resources\app.asar.unpacked\node_modules\node-pty\LICENSE
+
+9. Monaco Editor / React / React DOM / @monaco-editor/react /
+   xterm.js / diff / react-markdown / remark-gfm
+   许可证:    MIT（diff 为 BSD-3-Clause）
+   说明:      这些库在构建阶段被打包进 dist\assets 的产物中
+
+----------------------------------------------------------------
+本文件由构建脚本随包分发。若与各组件自带许可证文本冲突，
+以组件自带文本为准。
