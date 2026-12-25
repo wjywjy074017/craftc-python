@@ -2,6 +2,7 @@
   "c": {
     "id": "c",
     "language": "c",
+    "version": "0.5.9",
     "productName": "CraftC C",
     "mark": "C",
     "tagline": "C17 专属工作台 · GCC + GDB",
@@ -24,6 +25,7 @@
   "cpp": {
     "id": "cpp",
     "language": "cpp",
+    "version": "0.5.9",
     "productName": "CraftC C++",
     "mark": "C++",
     "tagline": "现代 C++17 · STL · g++ + GDB",
@@ -46,6 +48,7 @@
   "java": {
     "id": "java",
     "language": "java",
+    "version": "0.5.9",
     "productName": "CraftC Java",
     "mark": "J",
     "tagline": "Java 17 · javac + JVM · JDT LS",
@@ -68,7 +71,7 @@
   "python": {
     "id": "python",
     "language": "python",
-    "version": "0.5.10",
+    "version": "0.5.11",
     "productName": "CraftC Python",
     "mark": "Py",
     "tagline": "Python 3.12 · 小海龟 turtle/tkinter · REPL · Pyright",

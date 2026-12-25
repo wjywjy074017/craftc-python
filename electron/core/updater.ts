@@ -34,20 +34,30 @@ export const UPDATE_MIRROR_PREFIXES: string[] = Array.isArray(activeUpdateConfig
   : []
 
 /**
- * 启动更新安装脚本（PowerShell）时传给 child_process.spawn 的选项。
- * 不能用 detached: true：在 Windows 11 + Windows PowerShell 5.1 上实测（Electron 37），
- * DETACHED_PROCESS 会让 powershell.exe 约 0.5 秒内以退出码 0 静默退出，-File 指定的脚本
- * 完全不会执行，用户看到的就是点“安装并重启”后应用直接消失（闪退）、更新从未安装。
- * 保持普通子进程（detached: false）即可：主进程随后 app.quit() 退出，已启动的 PowerShell
- * 助手进程在 Windows 上会继续运行直到安装结束并重新拉起应用。
- * 也不能用 windowsHide: true：它会设置 STARTUPINFO 的 SW_HIDE，导致助手脚本弹出的
- * WinForms 进度窗口和失败提示框被系统隐藏（实测 Electron 下 visible=True 但屏幕不可见）。
- * 控制台窗口由脚本参数 `-WindowStyle Hidden` 隐藏，进度窗口保持可见。
+ * 启动更新安装脚本（PowerShell 启动器）时传给 child_process.spawn 的选项。
+ *
+ * 历史结论（已被真实 0.5.9 → 0.5.10 升级失败证伪）：此前认为 `detached:false` 的直接子进程
+ * 会在主进程 `app.quit()` 后继续存活。实际上 Node/Electron 在 Windows 上会为子进程建立
+ * Job 对象（KILL_ON_JOB_CLOSE），主进程退出时未脱离 Job 的直接子进程会被一并终止，
+ * 安装脚本中途消失，用户看到的是应用直接消失、没有进度窗/错误提示、版本未升级。
+ *
+ * 现方案（启动器 + 独立助手 + `.ready` 握手）：
+ * 1. Electron 用 `{ detached:false, stdio:'ignore', windowsHide:true }` + `-WindowStyle Hidden`
+ *    只启动“启动器”（此时没有 UI）。windowsHide:true 仅用于启动器：它会设置 STARTUPINFO 的
+ *    SW_HIDE，直接启动带 WinForms 窗口的进程会吞掉第一次 ShowWindow；启动器本身不需要窗口。
+ * 2. 启动器立即用 `Start-Process powershell.exe ... -WindowStyle Hidden -File <自身> -Launched`
+ *    拉起独立助手（ShellExecute，不受主进程 Job 约束），把助手 PID 或 `error:...` 写入
+ *    `<脚本>.ready`，随后启动器退出；真正的助手只隐藏控制台，WinForms 进度窗/提示框正常可见。
+ * 3. 主进程等待 `.ready`（见 UpdateService.waitForHelperReady，15 s 超时），拿到数字 PID 才
+ *    `app.quit()`；收到 `error:` 或超时则不退出并在 UI 报错。
+ *
+ * 不能用 detached: true：Windows 11 + PowerShell 5.1 实测（Electron 37）DETACHED_PROCESS 会让
+ * powershell.exe 约 0.5 秒内以退出码 0 静默退出，`-File` 指定的脚本完全不执行。
  */
 export const UPDATE_HELPER_SPAWN_OPTIONS = {
   detached: false,
   stdio: 'ignore',
-  windowsHide: false,
+  windowsHide: true,
 } as const
 
 function isGitHubUrl(url: string): boolean {

@@ -12,8 +12,8 @@
 ## 下载安装
 
 - 下载页：<https://wjywjy074017.github.io/craftc-python/>
-- 安装包：CraftC-Python-0.5.10-Setup-x64.exe（107.5 MB）
-- SHA-256：`40849fb4bade767bc7c120111ddb428ad53078a46019c9447aaca6c85f195d2d`
+- 安装包：CraftC-Python-0.5.11-Setup-x64.exe（107.5 MB）
+- SHA-256：`7e331c05fe23d0867edbb88c3fbacaa47b2f6bba10d95903240cd265e8714062`
 - 发布页：<https://github.com/wjywjy074017/craftc-python/releases>
 
 ## 从源码构建

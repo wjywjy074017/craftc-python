@@ -181,12 +181,40 @@ describe('UpdateClient reliability', () => {
     expect(readdirSync(dir).filter((name) => name.endsWith('.part'))).toEqual([])
   })
 
-  it('spawns the PowerShell update helper without DETACHED_PROCESS', () => {
+  it('spawns the PowerShell update launcher without DETACHED_PROCESS and waits for .ready', () => {
     const source = readFileSync(
       new URL('../electron/core/UpdateService.ts', import.meta.url),
       'utf8',
     )
     expect(source).toContain('UPDATE_HELPER_SPAWN_OPTIONS')
     expect(source).not.toMatch(/detached:\s*true/u)
+    // 启动器 + .ready 握手：必须等独立助手 PID 落盘后才允许应用退出
+    expect(source).toContain('waitForHelperReady')
+    expect(source).toContain('readyPath')
+    expect(source).toContain('return waitForHelperReady(readyPath)')
+    expect(source).toContain('helper.on(\'error\'')
+    const readyHelper = readFileSync(
+      new URL('../electron/core/helperReady.ts', import.meta.url),
+      'utf8',
+    )
+    expect(readyHelper).toMatch(/HELPER_READY_TIMEOUT_MS\s*=\s*15000/u)
+    expect(readyHelper).toMatch(/HELPER_READY_POLL_MS\s*=\s*40/u)
+    expect(readyHelper).toContain('启动更新安装脚本超时')
+    // 安装脚本前的等待必须是 await，且 onQuit 只能出现在 launchScript 成功之后
+    const client = readFileSync(
+      new URL('../electron/core/UpdateClient.ts', import.meta.url),
+      'utf8',
+    )
+    expect(client).toContain('await this.options.launchScript({')
+    expect(client).toContain('readyPath,')
+    const launchIndex = client.indexOf('await this.options.launchScript({')
+    const quitIndex = client.indexOf('setTimeout(() => this.options.onQuit?.(), 700)')
+    expect(launchIndex).toBeGreaterThan(0)
+    expect(quitIndex).toBeGreaterThan(launchIndex)
+    const updater = readFileSync(
+      new URL('../electron/core/updater.ts', import.meta.url),
+      'utf8',
+    )
+    expect(updater).toMatch(/UPDATE_HELPER_SPAWN_OPTIONS\s*=\s*\{\s*detached:\s*false,\s*stdio:\s*'ignore',\s*windowsHide:\s*true,?\s*\}/u)
   })
 })

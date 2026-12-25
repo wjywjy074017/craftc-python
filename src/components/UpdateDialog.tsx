@@ -191,6 +191,11 @@ export function UpdateDialog({
             <div className="update-error" role="alert">
               <strong>更新未完成</strong>
               <span>{state.error || '更新失败，请稍后重试。'}</span>
+              {state.failedStage === 'install' && (
+                <span>
+                  应用未退出，仍在当前版本运行；安装包已保留，可直接点击“重试安装”。
+                </span>
+              )}
             </div>
           )}
         </div>
@@ -234,7 +239,7 @@ export function UpdateDialog({
                   稍后提醒
                 </button>
                 <button className="primary-button update-primary-button" onClick={onDownload}>
-                  重新下载
+                  {state.failedStage === 'install' ? '重试安装' : '重新下载'}
                 </button>
               </div>
             </>

@@ -8,6 +8,13 @@ import {
   UPDATE_REPO,
 } from './updater'
 import { UpdateClient } from './UpdateClient'
+import { waitForHelperReady } from './helperReady'
+
+export {
+  HELPER_READY_POLL_MS,
+  HELPER_READY_TIMEOUT_MS,
+  waitForHelperReady,
+} from './helperReady'
 
 export interface UpdateServiceOptions {
   emit: (state: UpdateState) => void
@@ -50,7 +57,7 @@ export class UpdateService {
       mirrorPrefixes: options.mirrorPrefixes,
       userAgentProduct: options.userAgentProduct,
       defaultAppExeName: options.defaultAppExeName,
-      launchScript: ({ scriptPath }) => {
+      launchScript: ({ scriptPath, readyPath }) => {
         const helper = spawn(
           'powershell.exe',
           [
@@ -67,7 +74,10 @@ export class UpdateService {
         if (!helper.pid) {
           throw new Error('无法启动更新安装脚本，请稍后重试。')
         }
+        // 避免 spawn 失败（如找不到 powershell.exe）时抛出未捕获的 error 事件；结果由等待 .ready 判定。
+        helper.on('error', () => undefined)
         helper.unref()
+        return waitForHelperReady(readyPath)
       },
     })
   }

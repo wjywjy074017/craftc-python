@@ -108,6 +108,8 @@ export interface UpdateState {
   totalBytes: number
   error: string
   checkedAt: string
+  /** 最近一次失败发生在哪一步：'download' 重新下载；'install' 安装包仍有效，可直接重试安装。 */
+  failedStage?: 'download' | 'install'
 }
 
 export interface RunRequest {

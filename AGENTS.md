@@ -24,12 +24,18 @@
 - 实测（手绘版）：`mx=3` 全流程约 17.3 分钟、安装包约 357MB；store 约 11.5 分钟。当前复制/签名/NSIS 写盘占比高，降压缩级别收益有限；进一步提速应裁剪 runtime（如 `mingw64/.../bin` 的 cmake/ctest/cpack/ccmake 约 78MB、Fortran `f951.exe` 约 38MB），但需确认不影响 C/C++/Java/Python 功能。
 - 不要覆盖 `release/` 中已发布的安装包；发布前用 `package:max`。不要改动用户数据 `C:\Users\Administrator\AppData\Roaming\craftc-pro` 和 `E:\CraftC-Android-5.6.19`。
 
-## 自动更新助手（2026-12-24）
+## 自动更新助手（2026-12-25 0.5.9 重写；2026-12-24 结论已被证伪）
 
-- 不能用 `spawn('powershell.exe', ..., { detached: true })`：Windows 11 + PowerShell 5.1 实测 `DETACHED_PROCESS` 会让 `powershell.exe` 约 0.5 秒内以退出码 0 静默退出，`-File` 脚本根本不执行，表现为点“立即安装”后应用消失、更新从未安装。
-- 不能用 `windowsHide: true` 启动要弹 WinForms 窗口的进程：`STARTUPINFO` 的 `SW_HIDE` 会吞掉第一次 `ShowWindow`，进度窗/失败 MessageBox 在屏幕上看不见（`Visible=True` 但不可见）。隐藏控制台用参数 `-WindowStyle Hidden`。
-- 0.5.8 实现：`UPDATE_HELPER_SPAWN_OPTIONS = { detached: false, stdio: 'ignore', windowsHide: false }` + 参数 `-WindowStyle Hidden`；脚本显示“CraftC Pro 更新”进度窗、轮询安装器、写 `updates/install-update-<版本>.log`、失败弹 MessageBox 并重启现有 exe。
-- 验证必须用真实 Electron 路径 + 截图确认进度窗可见，只在终端直接跑 ps1 不能证明。本机静默 NSIS 安装可能超过 30 分钟（旧卸载器 + 解压 1.1 万文件）。
+- **0.5.8 的结论已被真实 0.5.9 → 0.5.10 升级失败证伪**：`{ detached: false }` 的直接 PowerShell 子进程在主进程 `app.quit()` 后并不可靠——Node/Electron 在 Windows 上会为子进程建立 Job 对象（`KILL_ON_JOB_CLOSE`），主进程退出时未脱离 Job 的直接子进程会被终止（现场：下载校验成功→点「立即更新」→应用退出→无进度窗/无提示→版本仍是 0.5.9；`.ps1` 残留、日志可能不存在或只有 `helper started` 一行）。
+- 仍不能 `detached: true`：Windows 11 + PowerShell 5.1 实测 `DETACHED_PROCESS` 会让 `powershell.exe` 约 0.5 秒内以退出码 0 静默退出，`-File` 脚本根本不执行。
+- **0.5.9 方案：启动器 + 独立助手 + `.ready` 握手**（`electron/core/helperReady.ts`、`UpdateService.ts`、`UpdateClient.ts#buildInstallScript`）：
+  1. Electron 用 `UPDATE_HELPER_SPAWN_OPTIONS = { detached: false, stdio: 'ignore', windowsHide: true }` + `-WindowStyle Hidden` 只启动“启动器”（无 UI）；`windowsHide: true` 只给启动器，直接启动带 WinForms 窗口的进程会被 `SW_HIDE` 吞掉第一次 `ShowWindow`。
+  2. 脚本 `param([switch]$Launched)`：无 `-Launched` 时启动器用 `Start-Process powershell.exe ... -WindowStyle Hidden -File <自身> -Launched`（ShellExecute，独立进程）拉起助手并把助手 PID（失败写 `error:...`）写入 `<脚本>.ready`，随后 `exit 0`。
+  3. 主进程 `waitForHelperReady(readyPath)` 每 40 ms 轮询、15 s 超时：读到纯数字 PID 才 `app.quit()`；`error:`/超时则保持应用运行、`status:'error'`、`failedStage:'install'`，弹窗可“重试安装”（`download()` 复用已校验缓存安装包）。
+  4. 助手（`-Launched`）：日志第一行 `helper started pid=...`；WinForms 进度窗标题 `<产品名> 更新`；`Wait-Process ownerPid -Timeout 45`，若 owner 仍存活再等 45 s，仍存活则记 `owner process ... still running after 90s wait; aborting install (app still alive)`、关窗清理并中止（避免应用运行时覆盖 exe）；`/S /D=` 静默安装；轮询退出码；**版本校验**：exe `FileVersion/ProductVersion` 等于 `$version` 或以 `$version.` 开头，或卸载注册表 `DisplayName/UninstallString` 匹配项的 `DisplayVersion -eq $version`，两者都缺失才回退 exe 存在并记警告；日志写 `installedVersion=...`；成功启动新 exe，失败先关进度窗再弹 MessageBox（退出码、目标/实际版本、日志路径）并重启现有 exe；结束清理 `.ready` 与自身 `.ps1`。
+- 首帧标题：`vite.config.ts` 的 `productTitlePlugin`（`transformIndexHtml` 按 `CRAFTC_PRODUCT` 从 `products.json` 注入 `<title>`）+ `src/main.tsx` 挂载前 `document.title = PRODUCT_NAME`；`BrowserWindow` 保持 `title: PRODUCT_NAME` + `show:false` + `ready-to-show`。
+- `vite.config.ts` 的 `test.include/exclude` 只跑 `tests/**/*.test.ts`，排除 `.tmp/publish/**` 的发布快照旧副本。
+- 验证必须用真实 Electron 路径 + 截图确认进度窗可见；本机静默 NSIS 安装可能超过 30 分钟（旧卸载器 + 解压 1.1 万文件）。打包（尤其 7za）与 E2E 测试要错峰，否则 `.ready` 启动耗时可被拖到 10 s 以上。
 
 ## 本机环境注意
 

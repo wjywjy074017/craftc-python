@@ -259,7 +259,8 @@ describe('UpdateClient', () => {
     expect(script).toContain("$argLine = '/S /D=' + $installDir")
     expect(script).toContain('Start-Process -FilePath $installer -ArgumentList $argLine')
     expect(script).not.toContain('@(\'/S\'')
-    expect(script).toContain('Wait-Process -Id 4321 -Timeout 45')
+    expect(script).toContain('[System.Diagnostics.Process]::GetProcessById(4321)')
+    expect(script).toContain('$ownerStillRunning = -not $ownerProc.WaitForExit(45000)')
     // 安装脚本必须显示进度窗、写日志、等待安装进程（不能 -Wait 阻塞界面线程），并在失败时提示
     expect(script).toContain("$version = '0.5.5'")
     expect(script).toContain('Add-Type -AssemblyName System.Windows.Forms')
@@ -270,17 +271,32 @@ describe('UpdateClient', () => {
     expect(script).toContain('$code = if ($proc -and $proc.HasExited) { $proc.ExitCode } else { -2 }')
     expect(script).toContain('MessageBox]::Show')
     expect(script).toContain('Start-Process -FilePath $appExe -WorkingDirectory $installDir')
+    // 启动器 + .ready 握手 + 独立助手（-Launched）
+    expect(script.replace(/^﻿/u, '').startsWith('param([switch]$Launched)')).toBe(true)
+    expect(launched!.readyPath).toBe(`${launched!.scriptPath}.ready`)
+    expect(script).toContain('if (-not $Launched) {')
+    expect(script).toContain("$readyPath = $launcherPath + '.ready'")
+    expect(script).toContain("$relaunched = Start-Process -FilePath $psExe -ArgumentList $launchArgs -WindowStyle Hidden -PassThru -ErrorAction Stop")
+    expect(script).toContain('[System.IO.File]::WriteAllText($readyPath, [string]$relaunched.Id)')
+    expect(script).toContain("'error:' + $_.Exception.Message")
+    expect(script).toContain("-File \"' + $launcherPath + '\" -Launched'")
+    // 日志首行、版本校验、失败弹窗与清理
+    expect(script).toContain('Write-UpdateLog "helper started pid=$PID installer=$installer"')
+    expect(script).toContain('version check: target=$version installedVersion=$installedVersion')
+    expect(script).toContain('installedVersion=$installedVersion targetVersion=$version reason=$reason')
+    expect(script).toContain("Remove-Item -LiteralPath ($scriptPath + '.ready') -Force")
+    expect(script).toContain('Remove-Item -LiteralPath $scriptPath -Force')
     await new Promise((resolve) => setTimeout(resolve, 750))
     expect(onQuit).toHaveBeenCalledTimes(1)
   })
 
-  it('更新助手必须以非 detached 方式启动 PowerShell', () => {
-    // Windows 11 + PowerShell 5.1 上 detached: true 会让 powershell.exe 静默退出（码 0），
-    // 脚本不会执行；必须保持普通子进程，依赖 Electron 退出后子进程仍存活。
+  it('更新启动器以非 detached + windowsHide 方式启动 PowerShell', () => {
+    // detached:true 在 Win11 + PS 5.1 会让 powershell.exe 静默退出；windowsHide:true 只给
+    // 启动器（无 UI），真正的助手由启动器 Start-Process 拉起，WinForms 窗口仍然可见。
     expect(UPDATE_HELPER_SPAWN_OPTIONS).toEqual({
       detached: false,
       stdio: 'ignore',
-      windowsHide: false,
+      windowsHide: true,
     })
   })
 
