@@ -15,7 +15,60 @@ export interface LanguageProfile {
     generate: string
   }
   starter: string
+  /** 额外一键创建的示例文件（如 Python 小海龟绘图示例）。 */
+  extras?: Array<{
+    fileName: string
+    label: string
+    content: string
+  }>
 }
+
+export const TURTLE_DEMO_SOURCE = `"""小海龟绘图示例：用内置 turtle 标准库画一个彩色螺旋。"""
+import turtle
+
+
+def main() -> None:
+    screen = turtle.Screen()
+    screen.title("CraftC Python · 小海龟绘图")
+    screen.bgcolor("#faf9f5")
+    pen = turtle.Turtle()
+    pen.speed(0)
+    pen.width(3)
+    colors = ["#b96a44", "#c9805a", "#d9a278", "#8a8c5c", "#7d97ab"]
+    for index in range(120):
+        pen.pencolor(colors[index % len(colors)])
+        pen.forward(index * 2)
+        pen.left(59)
+    pen.hideturtle()
+    turtle.done()
+
+
+if __name__ == "__main__":
+    main()
+`
+
+export const STAR_DEMO_SOURCE = `"""小海龟五角星示例：用内置 turtle 标准库画一个五角星。"""
+import turtle
+
+
+def main() -> None:
+    screen = turtle.Screen()
+    screen.title("CraftC Python · 小海龟五角星")
+    screen.bgcolor("#faf9f5")
+    pen = turtle.Turtle()
+    pen.speed(6)
+    pen.pencolor("#b96a44")
+    pen.width(4)
+    for _ in range(5):
+        pen.forward(180)
+        pen.right(144)
+    pen.hideturtle()
+    turtle.done()
+
+
+if __name__ == "__main__":
+    main()
+`
 
 export const LANGUAGE_ORDER: LanguageId[] = ['c', 'cpp', 'java', 'python']
 
@@ -106,5 +159,17 @@ int main() {
 if __name__ == "__main__":
     main()
 `,
+    extras: [
+      {
+        fileName: 'turtle_demo.py',
+        label: '小海龟绘图示例',
+        content: TURTLE_DEMO_SOURCE,
+      },
+      {
+        fileName: 'star_demo.py',
+        label: '小海龟五角星示例',
+        content: STAR_DEMO_SOURCE,
+      },
+    ],
   },
 }

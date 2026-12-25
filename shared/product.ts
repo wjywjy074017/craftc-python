@@ -25,6 +25,8 @@ export interface DedicatedProduct {
   accentSoft: string
   icon: string
   keywords: string[]
+  /** 可选：产品专属的 AI 示例生成提示词（覆盖语言默认提示）。 */
+  examplePrompt?: string
 }
 
 declare const __CRAFTC_PRODUCT__: string | undefined

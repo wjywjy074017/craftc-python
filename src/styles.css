@@ -4958,3 +4958,8 @@ textarea:focus-visible {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* 额外示例按钮（小海龟绘图等）与语言工作台按钮间距 */
+.language-action-card .language-create-button + .language-create-button {
+  margin-top: 8px;
+}

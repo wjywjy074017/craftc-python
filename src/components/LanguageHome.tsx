@@ -23,7 +23,11 @@ interface LanguageHomeProps {
   onResetLanguage: () => void
   onOpenProject: () => void
   onOpenFile: (relativePath: string) => void
-  onCreateStarter: (language: LanguageId) => void
+  onCreateStarter: (
+    language: LanguageId,
+    fileName?: string,
+    content?: string,
+  ) => void
   onAskAi: (language: LanguageId) => void
 }
 
@@ -175,6 +179,17 @@ export function LanguageHome({
           >
             新建并打开 {profile.fileName}
           </button>
+          {profile.extras?.map((extra) => (
+            <button
+              key={extra.fileName}
+              className="secondary-button language-create-button"
+              onClick={() =>
+                onCreateStarter(activeLanguage, extra.fileName, extra.content)
+              }
+            >
+              {extra.label} · {extra.fileName}
+            </button>
+          ))}
           <button
             className="language-ai-button"
             onClick={() => onAskAi(activeLanguage)}

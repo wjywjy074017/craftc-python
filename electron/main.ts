@@ -177,10 +177,15 @@ const STARTER_BY_LANGUAGE: Record<string, { fileName: string; content: string }>
 function starterFiles(): Record<string, string> {
   if (!PRODUCT) return DEFAULT_STARTER_FILES
   const starter = STARTER_BY_LANGUAGE[PRODUCT.language]!
-  return {
+  const files: Record<string, string> = {
     [starter.fileName]: starter.content.replaceAll('%PRODUCT%', PRODUCT.productName),
     'README.md': `# ${PRODUCT.productName} Starter\n\n${PRODUCT.description}\n\n点击右上角“运行”，${PRODUCT.productName} 会使用内置工具链编译并运行当前 ${PRODUCT.mark} 文件。AI 助手已针对 ${PRODUCT.mark} 语言定制。\n`,
   }
+  if (PRODUCT.language === 'python') {
+    files['turtle_demo.py'] = `"""小海龟绘图示例：用内置 turtle 标准库画一个彩色螺旋。"""\nimport turtle\n\n\ndef main() -> None:\n    screen = turtle.Screen()\n    screen.title("CraftC Python · 小海龟绘图")\n    screen.bgcolor("#faf9f5")\n    pen = turtle.Turtle()\n    pen.speed(0)\n    pen.width(3)\n    colors = ["#b96a44", "#c9805a", "#d9a278", "#8a8c5c", "#7d97ab"]\n    for index in range(120):\n        pen.pencolor(colors[index % len(colors)])\n        pen.forward(index * 2)\n        pen.left(59)\n    pen.hideturtle()\n    turtle.done()\n\n\nif __name__ == "__main__":\n    main()\n`
+    files['star_demo.py'] = `"""小海龟五角星示例：用内置 turtle 标准库画一个五角星。"""\nimport turtle\n\n\ndef main() -> None:\n    screen = turtle.Screen()\n    screen.title("CraftC Python · 小海龟五角星")\n    screen.bgcolor("#faf9f5")\n    pen = turtle.Turtle()\n    pen.speed(6)\n    pen.pencolor("#b96a44")\n    pen.width(4)\n    for _ in range(5):\n        pen.forward(180)\n        pen.right(144)\n    pen.hideturtle()\n    turtle.done()\n\n\nif __name__ == "__main__":\n    main()\n`
+  }
+  return files
 }
 
 async function readWorkspaceConfig(): Promise<string | null> {

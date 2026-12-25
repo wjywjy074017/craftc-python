@@ -812,14 +812,18 @@ export default function App() {
 
   const createStarterForLanguage = async (
     language: LanguageId,
+    fileName?: string,
+    content?: string,
   ): Promise<string | null> => {
     const profile = LANGUAGE_PROFILES[language]
+    const targetFile = fileName ?? profile.fileName
+    const targetContent = content ?? profile.starter
     const activeProject = project ?? (await chooseWorkspace())
     if (!activeProject) return null
 
     const existing = flattenFiles(activeProject.tree).find(
       (node) =>
-        !node.isDirectory && node.relativePath === profile.fileName,
+        !node.isDirectory && node.relativePath === targetFile,
     )
     if (existing) {
       await openFile(existing.relativePath)
@@ -829,20 +833,20 @@ export default function App() {
 
     try {
       const next = await window.craftc.workspace.create({
-        relativePath: profile.fileName,
+        relativePath: targetFile,
         isDirectory: false,
       })
       setProject(next)
       await window.craftc.workspace.save({
-        relativePath: profile.fileName,
-        content: profile.starter,
+        relativePath: targetFile,
+        content: targetContent,
       })
-      await openFile(profile.fileName)
+      await openFile(targetFile)
       setStatusMessage(`${profile.label} 入门文件已创建`)
-      showToast(`已创建并打开 ${profile.fileName}`)
-      return profile.fileName
+      showToast(`已创建并打开 ${targetFile}`)
+      return targetFile
     } catch (error) {
-      showToast(`创建 ${profile.fileName} 失败：${errorMessage(error)}`)
+      showToast(`创建 ${targetFile} 失败：${errorMessage(error)}`)
       return null
     }
   }
@@ -855,7 +859,10 @@ export default function App() {
     setAiDraft({
       key: aiDraftSequenceRef.current,
       action: 'generate',
-      instruction: profile.ai.generate,
+      instruction:
+        PRODUCT?.examplePrompt && language === PRODUCT.language
+          ? PRODUCT.examplePrompt
+          : profile.ai.generate,
     })
     setAiOpen(true)
     setStatusMessage(`${profile.label} AI 示例任务已准备`)
@@ -1562,8 +1569,8 @@ export default function App() {
                 onResetLanguage={() => setHomeLanguage(null)}
                 onOpenProject={() => void chooseWorkspace()}
                 onOpenFile={(relativePath) => void openFile(relativePath)}
-                onCreateStarter={(language) =>
-                  void createStarterForLanguage(language)
+                onCreateStarter={(language, fileName, content) =>
+                  void createStarterForLanguage(language, fileName, content)
                 }
                 onAskAi={(language) => void askAiForLanguage(language)}
               />
