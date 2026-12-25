@@ -19,6 +19,7 @@ if (!product) {
 
 const packageJson = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
 const baseBuild = packageJson.build
+const productVersion = String(product.version || packageJson.version)
 
 const extraResources = product.runtimeResources.map((relative) => ({
   from: path.posix.join('runtime', relative),
@@ -47,6 +48,7 @@ const config = {
   executableName: product.appExeName.replace(/\.exe$/iu, ''),
   extraMetadata: {
     name: `craftc-${product.id}`,
+    version: productVersion,
     productName: product.productName,
     description: product.description,
   },
@@ -82,4 +84,4 @@ const configPath = path.join(tmpDir, `electron-builder.${product.id}.json`)
 writeFileSync(configPath, `${JSON.stringify(config, null, 2)}\n`, 'utf8')
 console.log(`builder config: ${configPath}`)
 console.log(`output dir: ${outputDir}`)
-console.log(`installer: ${product.assetNamePattern.replaceAll('{version}', packageJson.version)}`)
+console.log(`installer: ${product.assetNamePattern.replaceAll('{version}', productVersion)}`)

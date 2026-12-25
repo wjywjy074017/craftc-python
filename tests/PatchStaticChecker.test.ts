@@ -37,4 +37,40 @@ describe('checkPatchStatics', () => {
     expect(result.valid).toBe(false)
     expect(result.error).toContain('Tab')
   })
+
+  it('接受包含三引号文档字符串和 turtle 调用的 Python 补丁', () => {
+    const code = [
+      '"""用 turtle 画一个带 "引号" 和 (括号) 的图形。"""',
+      'import turtle',
+      '',
+      'def draw():',
+      '    turtle.forward(100)',
+      '    turtle.done()',
+      '',
+      'if __name__ == "__main__":',
+      '    draw()',
+      '',
+    ].join('\n')
+    expect(
+      checkPatchStatics([
+        {
+          relativePath: 'main.py',
+          language: 'python',
+          code,
+        },
+      ]).valid,
+    ).toBe(true)
+  })
+
+  it('阻止未闭合的 Python 三引号字符串', () => {
+    const result = checkPatchStatics([
+      {
+        relativePath: 'main.py',
+        language: 'python',
+        code: '"""未闭合\nprint("bad")\n',
+      },
+    ])
+    expect(result.valid).toBe(false)
+    expect(result.error).toContain('三引号')
+  })
 })

@@ -200,3 +200,19 @@ export function truncateStderrForAi(stderr: string): string {
   const omitted = stderr.length - 3_000
   return `${stderr.slice(0, 1_500)}\n\n[... 中间已省略 ${omitted} 个字符 ...]\n\n${stderr.slice(-1_500)}`
 }
+
+/** 从终端（含 PTY）混合输出中提取 Python Traceback，并清理 ANSI 控制符。 */
+export function extractPythonTraceback(output: string): string {
+  const plain = output.replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, '')
+  const marker = 'Traceback (most recent call last):'
+  const index = plain.lastIndexOf(marker)
+  if (index >= 0) return plain.slice(index).trim()
+  const lines = plain
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+  const exceptionLine = [...lines]
+    .reverse()
+    .find((line) => /^[A-Za-z_][\w.]*(?:Error|Exception):/.test(line))
+  return exceptionLine ?? ''
+}

@@ -110,4 +110,49 @@ describe.skipIf(!runtimeReady)('PythonEngine', () => {
     ])
     await new Promise((resolve) => setTimeout(resolve, 2_000))
   }, 30_000)
+
+  it('内置运行时可以导入 turtle 与 tkinter', async () => {
+    const testRoot = path.resolve('.tmp')
+    await fs.mkdir(testRoot, { recursive: true })
+    const root = await fs.mkdtemp(path.join(testRoot, 'Python 海龟-'))
+    roots.push(root)
+    const filePath = path.join(root, 'main.py')
+    await fs.writeFile(
+      filePath,
+      "import turtle\nimport tkinter\nprint('TURTLE_OK', tkinter.TkVersion, turtle.__name__)\n",
+      'utf8',
+    )
+    const engine = new PythonEngine({
+      language: 'python',
+      displayName: 'CPython',
+      available: true,
+      version: '3.12.10',
+      executable: pythonCommand,
+      detail: 'test',
+    })
+    const logs: string[] = []
+    const context = {
+      root,
+      relativePath: 'main.py',
+      filePath,
+      buildPath: path.join(root, '.craftc', 'build', 'python'),
+      mode: 'run' as const,
+    }
+    const compiled = await engine.compile(
+      context,
+      (_stream, text) => logs.push(text),
+      new AbortController().signal,
+    )
+    expect(compiled.success, logs.join('')).toBe(true)
+    const running = await engine.run(
+      context,
+      compiled,
+      (_stream, text) => logs.push(text),
+      new AbortController().signal,
+    )
+    await running.exit
+    const output = stripTerminalControl(logs.join(''))
+    expect(output).toContain('TURTLE_OK')
+    expect(output).toContain('turtle')
+  }, 30_000)
 })

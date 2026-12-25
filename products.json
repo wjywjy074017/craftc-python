@@ -68,10 +68,11 @@
   "python": {
     "id": "python",
     "language": "python",
+    "version": "0.5.9",
     "productName": "CraftC Python",
     "mark": "Py",
-    "tagline": "Python 3.12 · 持久 REPL · Pyright",
-    "description": "专注 Python 语言的本地桌面 IDE：CPython 3.12、持久交互式 REPL、Pyright 语义补全与类型检查、AI 助手。",
+    "tagline": "Python 3.12 · turtle/tkinter · REPL · Pyright",
+    "description": "专注 Python 语言的本地桌面 IDE：CPython 3.12（含 turtle / tkinter 与 Tcl/Tk 运行时）、持久交互式 REPL、Pyright 语义补全与类型检查、AI 助手（支持运行时报错一键修复）。",
     "aiRole": "你是资深 Windows 桌面端 Python 开发工程师，精通 Python 3.12、PEP 8、类型注解、标准库与 Pyright 工具链。\n",
     "appId": "com.craftc.python",
     "appExeName": "CraftC Python.exe",

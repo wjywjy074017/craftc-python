@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.8",
-  "tagName": "v0.5.8",
-  "name": "CraftC Python 0.5.8",
-  "notes": "## CraftC Python 0.5.8\n\n基于 CraftC Pro 0.5.8 的最新功能拆分出的 **CraftC Python 专属版**，只面向 Py 语言：\n\n- 启动直接进入 Py 专属工作台，没有语言选择页，也不会混入其他语言入口、模板与 AI 规则。\n- Python 3.12 · 持久 REPL · Pyright；内置运行时按语言裁剪，只包含 Py 所需的编译器 / 语言服务。\n- 完整保留 AI 助手：兼容 OpenAI 接口（默认 DeepSeek），支持流式输出、多轮上下文、Diff 预览、快照与原子应用、本地响应缓存与 Token 统计；系统提示词、生成规则与快捷指令按 Py 语言专门定制。\n- 全新低饱和 Claude 风格界面：暖纸底色、墨色文字、陶土主色与衬线标题，白天 / 黑夜主题同步调整。\n- 独立安装目录、应用标识、用户数据目录与更新通道，可与其他专属版及完整版 CraftC Pro 同时安装。\n- 继承 0.5.8 的自动更新修复：可见的安装进度窗口、安装日志与失败回退提示。",
-  "publishedAt": "2026-12-25T06:55:33.050Z",
+  "version": "0.5.9",
+  "tagName": "v0.5.9",
+  "name": "CraftC Python 0.5.9",
+  "notes": "## CraftC Python 0.5.9\n\n基于 CraftC Pro 0.5.8 的最新功能拆分出的 **CraftC Python 专属版**，只面向 Py 语言：\n\n- 启动直接进入 Py 专属工作台，没有语言选择页，也不会混入其他语言入口、模板与 AI 规则。\n- Python 3.12 · turtle/tkinter · REPL · Pyright；内置运行时按语言裁剪，只包含 Py 所需的编译器 / 语言服务。\n- 完整保留 AI 助手：兼容 OpenAI 接口（默认 DeepSeek），支持流式输出、多轮上下文、Diff 预览、快照与原子应用、本地响应缓存与 Token 统计；系统提示词、生成规则与快捷指令按 Py 语言专门定制。\n- 包含手绘版同级的 Python 增强能力：内置 CPython 3.12 补充 `turtle`、`tkinter` 与 Tcl/Tk 运行时（直接 `import turtle` 绘图）；Python 工程支持全部 AI 动作（问答、生成、解释、注释、审查、修复），AI 提示词声明内置 turtle / tkinter；Python 运行时报错（含 PTY 输出）可被提取并用于“AI 一键修复”；修复 Python 三引号文档字符串被静态检查误判的问题。\n- 全新低饱和 Claude 风格界面：暖纸底色、墨色文字、陶土主色与衬线标题，白天 / 黑夜主题同步调整。\n- 独立安装目录、应用标识、用户数据目录与更新通道，可与其他专属版及完整版 CraftC Pro 同时安装。\n- 继承 0.5.8 的自动更新修复：可见的安装进度窗口、安装日志与失败回退提示。",
+  "publishedAt": "2026-12-25T10:01:01.242Z",
   "htmlUrl": "https://wjywjy074017.github.io/craftc-python/",
-  "githubUrl": "https://github.com/wjywjy074017/craftc-python/releases/tag/v0.5.8",
+  "githubUrl": "https://github.com/wjywjy074017/craftc-python/releases/tag/v0.5.9",
   "installer": {
-    "name": "CraftC-Python-0.5.8-Setup-x64.exe",
-    "size": 109988664,
-    "sha256": "175fa15742a7a964ed9d6bcc733e8e1f30dfb88000fb4da27deff1734b4a7aef",
+    "name": "CraftC-Python-0.5.9-Setup-x64.exe",
+    "size": 112754936,
+    "sha256": "4e6196947eb0f87ff945810b138906ebd9d2ed3b079e324e07b05fb367530867",
     "urls": [
-      "https://gh-proxy.org/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/CraftC-Python-0.5.8-Setup-x64.exe",
-      "https://ghfile.geekertao.top/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/CraftC-Python-0.5.8-Setup-x64.exe",
-      "https://gh-proxy.com/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/CraftC-Python-0.5.8-Setup-x64.exe",
-      "https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/CraftC-Python-0.5.8-Setup-x64.exe"
+      "https://gh-proxy.org/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/CraftC-Python-0.5.9-Setup-x64.exe",
+      "https://ghfile.geekertao.top/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/CraftC-Python-0.5.9-Setup-x64.exe",
+      "https://gh-proxy.com/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/CraftC-Python-0.5.9-Setup-x64.exe",
+      "https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/CraftC-Python-0.5.9-Setup-x64.exe"
     ]
   },
   "checksums": {
     "urls": [
-      "https://gh-proxy.org/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/SHA256SUMS.txt",
-      "https://ghfile.geekertao.top/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/SHA256SUMS.txt",
-      "https://gh-proxy.com/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/SHA256SUMS.txt",
-      "https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/SHA256SUMS.txt"
+      "https://gh-proxy.org/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/SHA256SUMS.txt",
+      "https://ghfile.geekertao.top/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/SHA256SUMS.txt",
+      "https://gh-proxy.com/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/SHA256SUMS.txt",
+      "https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/SHA256SUMS.txt"
     ]
   }
 }

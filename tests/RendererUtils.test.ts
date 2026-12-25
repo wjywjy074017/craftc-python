@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   debugBreakpointsStorageKey,
   errorMessage,
+  extractPythonTraceback,
   isCompilationEntryPath,
   parseStoredDebugBreakpoints,
   parseWorkspaceTabSnapshot,
@@ -50,6 +51,29 @@ describe('truncateStderrForAi', () => {
   it('不超过三千字符时保持原样', () => {
     const stderr = 'error: ' + 'x'.repeat(2_993)
     expect(truncateStderrForAi(stderr)).toBe(stderr)
+  })
+})
+
+describe('extractPythonTraceback', () => {
+  it('从 PTY 混合输出中提取 Python 回溯并清理 ANSI 控制符', () => {
+    const output = [
+      '\x1b[32m程序开始\x1b[0m',
+      'Traceback (most recent call last):',
+      '  File "main.py", line 3, in <module>',
+      '    turtle.forward(10)',
+      "NameError: name 'turtle' is not defined",
+      '',
+    ].join('\n')
+    const result = extractPythonTraceback(output)
+    expect(result).toContain('Traceback (most recent call last):')
+    expect(result).toContain("NameError: name 'turtle' is not defined")
+    expect(result).not.toContain('\x1b[')
+  })
+
+  it('回退提取最后一行异常', () => {
+    expect(
+      extractPythonTraceback('程序开始\nZeroDivisionError: division by zero\n'),
+    ).toBe('ZeroDivisionError: division by zero')
   })
 })
 

@@ -53,8 +53,10 @@ const LANGUAGE_RULES: Record<LanguageId, string> = {
 - 修改后的每个文件必须使用 \`\`\`java 围栏输出完整内容。
 `,
   python: `
-当前语言：Python 3（CPython）。
+当前语言：Python 3.12（CPython 内置运行时）。
 - 遵守 PEP 8、正确缩进和 Python 3 类型语义。
+- 内置运行时已包含标准库 turtle 与 tkinter，可以直接 import turtle / import tkinter，无需安装第三方包。
+- 编写 turtle 绘图程序时输出完整可运行脚本，使用 turtle 标准 API，不依赖外部图片或第三方库。
 - 不得输出 C/C++ 花括号语法或 Java 类声明。
 - 修改后的每个文件必须使用 \`\`\`python 围栏输出完整内容。
 `,

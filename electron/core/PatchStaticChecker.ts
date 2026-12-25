@@ -92,6 +92,64 @@ function checkPythonIndentation(code: string): string | null {
   return null
 }
 
+/**
+ * Python 专用分隔符/引号检查：正确识别三引号文档字符串与单行字符串，
+ * 避免 turtle / tkinter 脚本中的文档字符串被误判为未闭合引号。
+ */
+function checkPythonDelimiters(code: string): string | null {
+  const stack: string[] = []
+  const pairs: Record<string, string> = {
+    ')': '(',
+    ']': '[',
+    '}': '{',
+  }
+  let index = 0
+  while (index < code.length) {
+    const current = code[index]!
+    if (current === '#') {
+      while (index < code.length && code[index] !== '\n') index += 1
+      continue
+    }
+    if (current === '"' || current === "'") {
+      const triple = code.startsWith(current.repeat(3), index)
+      const quote = triple ? current.repeat(3) : current
+      index += quote.length
+      let closed = false
+      while (index < code.length) {
+        if (code[index] === '\\') {
+          index += 2
+          continue
+        }
+        if (code.startsWith(quote, index)) {
+          index += quote.length
+          closed = true
+          break
+        }
+        if (!triple && (code[index] === '\n' || code[index] === '\r')) {
+          return '字符串引号未闭合'
+        }
+        index += 1
+      }
+      if (!closed) {
+        return triple ? '三引号字符串未闭合' : '字符串引号未闭合'
+      }
+      continue
+    }
+    if (current === '(' || current === '[' || current === '{') {
+      stack.push(current)
+    } else if (current === ')' || current === ']' || current === '}') {
+      if (stack.pop() !== pairs[current]) {
+        return `出现未配对的 ${current}`
+      }
+    }
+    index += 1
+  }
+  if (stack.length > 0) {
+    return `缺少与 ${stack.at(-1)} 对应的闭合符号`
+  }
+  return null
+}
+
 export function checkPatchStatics(
   patches: ParsedAiPatch[],
 ): StaticPatchCheckResult {
@@ -118,10 +176,10 @@ export function checkPatchStatics(
         }
       }
     }
-    const balanceError = checkBalancedDelimiters(
-      patch.code,
-      patch.language === 'python',
-    )
+    const balanceError =
+      patch.language === 'python'
+        ? checkPythonDelimiters(patch.code)
+        : checkBalancedDelimiters(patch.code, false)
     if (balanceError) {
       return {
         valid: false,

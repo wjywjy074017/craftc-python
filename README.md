@@ -1,19 +1,19 @@
 # CraftC Python
 
-专注 Python 语言的本地桌面 IDE：CPython 3.12、持久交互式 REPL、Pyright 语义补全与类型检查、AI 助手。
+专注 Python 语言的本地桌面 IDE：CPython 3.12（含 turtle / tkinter 与 Tcl/Tk 运行时）、持久交互式 REPL、Pyright 语义补全与类型检查、AI 助手（支持运行时报错一键修复）。
 
 ## 专属定制
 
 - 语言：Py（只保留该语言的专属工作台、模板、运行时、语言服务与 AI 规则）
-- 工具链：Python 3.12 · 持久 REPL · Pyright
+- 工具链：Python 3.12 · turtle/tkinter · REPL · Pyright
 - AI 助手：完整保留（兼容 OpenAI 接口，默认 DeepSeek；流式输出、多轮上下文、Diff 预览、快照与原子应用、本地响应缓存、Token 统计），并按 Py 语言专门定制。
 - 界面：低饱和 Claude 风格（暖纸底色、墨色文字、陶土主色与衬线标题，白天 / 黑夜主题）。
 
 ## 下载安装
 
 - 下载页：<https://wjywjy074017.github.io/craftc-python/>
-- 安装包：CraftC-Python-0.5.8-Setup-x64.exe（104.9 MB）
-- SHA-256：`175fa15742a7a964ed9d6bcc733e8e1f30dfb88000fb4da27deff1734b4a7aef`
+- 安装包：CraftC-Python-0.5.9-Setup-x64.exe（107.5 MB）
+- SHA-256：`4e6196947eb0f87ff945810b138906ebd9d2ed3b079e324e07b05fb367530867`
 - 发布页：<https://github.com/wjywjy074017/craftc-python/releases>
 
 ## 从源码构建
